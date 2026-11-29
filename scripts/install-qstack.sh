@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# qstack installer (managed in gaia) for Claude Code and optional .agents/skills symlink mode.
+# qstack installer (managed in gaia): Claude Code plugin, .agents/skills link,
+# or agy (Antigravity) plugin link.
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PLUGIN_DIR="$REPO_ROOT/plugins/qstack"
 MODE="${1:-claude}"
@@ -24,8 +25,15 @@ case "$MODE" in
     ln -sfn "$PLUGIN_DIR" "$TARGET"
     echo "Linked $PLUGIN_DIR -> $TARGET"
     ;;
+  agy)
+    TARGET="${2:-$HOME/.gemini/config/plugins/qstack}"
+    mkdir -p "$(dirname "$TARGET")"
+    ln -sfn "$PLUGIN_DIR" "$TARGET"
+    echo "Linked $PLUGIN_DIR -> $TARGET"
+    echo "New agy sessions load it; check with: agy plugin list"
+    ;;
   *)
-    echo "Usage: $0 [claude | agents [target_dir]]" >&2
+    echo "Usage: $0 [claude | agents [target_dir] | agy [target_dir]]" >&2
     exit 2
     ;;
 esac
