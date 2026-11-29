@@ -74,7 +74,10 @@ Type skills with their plugin prefix: `/qstack:why`, `/qstack:mode`, `/pstack:wh
 so agy runs them only when typed. Start a new agy session to pick the plugins up.
 Under agy, `plugins/qstack/rules/AGENTS.md` maps the Claude-only parts:
 `AskUserQuestion` becomes numbered choices, `dynamic workflow` runs Direct,
-`subagent`/`swarm`/`goal` map to agy's own. Claude Code ignores that folder.
+`subagent`/`swarm`/`goal` map to agy's own; it also maps pstack's Cursor names
+(`Task`, `AskQuestion`, model slugs), since pstack ships only a Claude Code adapter.
+agy loads this rule in every session while the plugin is enabled; Claude Code
+ignores that folder.
 
 ## Human attention scheduling
 
