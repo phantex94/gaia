@@ -1,9 +1,9 @@
-# Native hosts and Herdr (integration checklist)
+# Native hosts and Herdr
 
-One primary Researcher session and one on-demand independent Critic. Primary/critic can use Claude Code or Codex; the approved contract selects the harness. Goal or Loop drives bounded research steps; Cron is a recovery wakeup, not a new scheduler. For the first pilot use manual native sessions and explicit requests. No cron job or pane is created automatically by this package.
+One primary Researcher and on-demand Critic; roles can swap between Claude Code and Codex. Native Goal or Loop drives bounded ticks; Cron is recovery wakeup, Herdr carries cross-session notification. All drivers share persisted state, not conversations. No autonomous scheduler or installation of cron jobs.
 
-1. Record a request using `researchctl request-review`; save its REQ ID. Notify the target session using the locally verified Herdr communication interface, referencing campaign path and request ID, not dumping entire history.
-2. Critic reads the approved contract and relevant exported records; claims a separate critic lease, records review with REQ ID and sends only the result reference. Do not send approval keystrokes, arbitrary shell input or protected data.
-3. Researcher reads the persisted review, reconciles any pending experiments, decides. On notification loss, inspect ledger/export and replay the notification, not the experiment. Review request and result IDs are stable. Lease generation fences stale sessions.
+1. Researcher persists `request-review` with REQ ID, experiment/evidence snapshot and author lease identity. Notify target session through the locally verified Herdr interface, passing workspace path and REQ ID only.
+2. Critic claims distinct role/session and commits review with request ID, verdict, finding, declared harness/model. `renew` extends live lease without changing generation; takeover uses new generation. Host identity verification is required for real use; declaration is only a Mock audit field.
+3. Researcher reads persisted result; bounded replication or final disposition. Lost notification is replayed by ID, not by restarting experiment. Unknown/approval-waiting panes must not receive automated confirmation input.
 
-Native syntax is version dependent: probe actual installed Claude Code/Codex/Herdr versions and help before enabling Goal, Loop, Cron or cross-pane dispatch. Gaia's existing historical documentation records Herdr 0.9.5 and herdr-projects 1.2.27; earlier discussions used 1.0.1. Do not upgrade, patch, or assume either version. Native install/dispatch/stop hooks and real cross-model execution have NOT been tested here. There is no auto-dispatch adapter or automated permission bypass in this release.
+Actual native CLI integration needs smoke tests on installed versions. Use the commands in Skills/README in manual Mock sessions until Herdr dispatch and native Goal/Loop/Cron recovery are verified. No host auto-dispatch or permission bypass ships here; Antigravity support is deferred.

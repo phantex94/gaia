@@ -1,10 +1,23 @@
 ---
 name: status
-description: Inspect, reconcile or safely hand off an Auto Research campaign.
+description: Inspect, reconcile and hand off a research campaign safely.
 ---
 
-# Auto Research
+Read `references/workflow.md` and use trusted `P`, `C`, `W`.
 
-Resolve the installed plugin root from this skill file (two parent directories). Read references/INDEX.md and relevant local references. Use a trusted Python executable and scripts/researchctl.py; inspect --help and schemas. Do not use QStack or read live Notion to change the pinned contract. Mock only; refuse real/Val/Sealed. Never call approve, pause, resume or close for the human.
+```sh
+$P $C status --workspace "$W"
+$P $C reconcile --workspace "$W" --execute
+$P $C export --workspace "$W" --execute
+```
 
-Read status from transaction ledger, not pane idle or stale exports. Reconcile existing registered Mock work if authorized; regenerate JSON exports on request. Report budget, pending experiment/review, approved contract and next action. For handoff, transmit only campaign path, record IDs, current state and next action. Do not alter human approvals, stop state or core environment. If no work is actionable, return WAITING/IDLE rather than generating new hypotheses.
+Status combines ARP research requests/reviews and native budget view. Reconcile only reads existing authorized native work; unknown is not absence. Export rebuilds derived JSON, not native state. Handoff uses workspace and IDs. The human may run:
+
+```sh
+$P $C pause --workspace "$W" --params '{"id":"CTL-pause"}' --execute
+$P $C resume --workspace "$W" --params '{"id":"CTL-resume"}' --execute
+$P $C close --workspace "$W" --params '{"id":"CTL-close"}' --execute
+$P $C abort --workspace "$W" --params '{"id":"CTL-abort","reason":"Unresolved final review"}' --execute
+```
+
+Normal close requires accepted current final review; abort preserves unaccepted evidence and pending native references. Neither implies cancellation of native compute. Do not execute human controls for them. Return WAIT/IDLE if no actionable work.

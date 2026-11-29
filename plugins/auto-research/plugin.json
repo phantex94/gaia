@@ -1,1 +1,1 @@
-{"$schema":"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json","name":"auto-research","version":"0.1.0","description":"Independent, contract-driven Auto Research; offline synthetic MVP."}
+{"$schema":"https://agent-plugins.org/schemas/1.0.0/plugin.schema.json","name":"auto-research","version":"0.2.0","description":"Independent contract-driven Auto Research; offline adapter MVP."}

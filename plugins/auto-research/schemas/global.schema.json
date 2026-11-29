@@ -3,7 +3,7 @@
   "type": "object",
   "properties": {
     "protocol": {
-      "const": "arp/v0.1-mvp"
+      "const": "arp/v0.2-mvp"
     },
     "campaign_id": {
       "type": "string",
@@ -14,10 +14,14 @@
       "minimum": 1
     },
     "environment": {
-      "const": "mock"
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$"
     },
     "mode": {
-      "const": "mock"
+      "enum": [
+        "mock",
+        "real"
+      ]
     },
     "objective": {
       "type": "string",
@@ -36,9 +40,15 @@
           "const": false
         },
         "allowed_partitions": {
-          "const": [
-            "dev"
-          ]
+          "type": "array",
+          "items": {
+            "enum": [
+              "dev",
+              "val"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
         }
       },
       "required": [
@@ -52,7 +62,7 @@
     "budget": {
       "type": "object",
       "properties": {
-        "experiments": {
+        "research_requests": {
           "type": "integer",
           "minimum": 1
         },
@@ -66,27 +76,18 @@
         },
         "active_experiments": {
           "const": 1
-        },
-        "val_trials": {
-          "const": 0
-        },
-        "sealed_reads": {
-          "const": 0
-        },
-        "gpu_hours": {
-          "const": 0
         }
       },
       "required": [
-        "experiments",
+        "research_requests",
         "reviews",
         "elapsed_seconds",
-        "active_experiments",
-        "val_trials",
-        "sealed_reads",
-        "gpu_hours"
+        "active_experiments"
       ],
       "additionalProperties": false
+    },
+    "domain_limits": {
+      "type": "object"
     },
     "execution": {
       "type": "object",
@@ -123,6 +124,7 @@
     "objective",
     "scope",
     "budget",
+    "domain_limits",
     "execution",
     "accept_negative_result"
   ],
