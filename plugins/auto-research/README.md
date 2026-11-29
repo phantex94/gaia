@@ -15,7 +15,7 @@ Claude Code: use its separate local marketplace or `--plugin-dir` for a local sm
 
 ## Start a new Mock campaign
 
-v0.2 uses a new contract schema and record semantics. Keep v0.1 workspaces immutable; start a new workspace rather than migrating existing research authority implicitly. CLI mutations default to dry-run. The human invokes approve, pause, resume, block, abort and close. Mock identity is self-declared, not authenticated.
+v0.2 uses a new contract schema and record semantics. Use a new workspace; preserve v0.1 and pre-stable-key v0.2 draft workspaces for inspection with their original version. Legacy experiment records or native table identities cannot be silently re-keyed. Each logical campaign has a unique campaign ID; identical campaign/contract/experiment IDs denote the same request, not a new run. CLI mutations default to dry-run. The human invokes approve, pause, resume, block, abort and close. Mock identity is self-declared, not authenticated.
 
 ```sh
 P=.venv/bin/python
@@ -34,9 +34,9 @@ $P $C reconcile --workspace "$W" --execute
 $P $C status --workspace "$W"
 ```
 
-`submit` registers an immutable research request; `dispatch` persists permission before calling the native adapter, which atomically binds stable ID and consumes its own execution budget. `reconcile` only queries previously authorized work. Reuse IDs, never infer absence from a timeout. `status` exposes ARP research-request consumption and a separate native budget view. Full JSON export: `export --execute`. If export fails after commit, inspect status and rebuild before retrying.
+`submit` registers an immutable research request; `dispatch` persists permission before calling the native adapter, which atomically binds the Core-composed canonical JSON `stable_key` (`[campaign_id, contract_id, experiment_id]`) and consumes its own execution budget. `reconcile` only queries previously authorized work. Reuse IDs, never infer absence from a timeout. `status` exposes ARP research-request consumption and a separate native budget view. Full JSON export: `export --execute`. If export fails after commit, inspect status and rebuild before retrying.
 
-The `tests/test_mvp.py::MVP.test_complete_negative` test runs all four synthetic trials and two simulated reviews. Mean paired delta +0.0004, KEEP_BASELINE / INCONCLUSIVE; no real market observation. Other tests cover replacement adapter, native budget contention, lost replies, unknown identities, leases, abort, review snapshots and incremental export.
+The `tests/test_mvp.py::MVP.test_complete_negative` test runs all four synthetic trials and two simulated reviews. Mean paired delta +0.0004, KEEP_BASELINE / INCONCLUSIVE; no real market observation. Tests also exercise shared native storage across campaigns, exact key replay/conflict, contract-revision budget retention, lost replies, legacy identity refusal, replacement adapters, leases, abort, reviews and incremental export.
 
 ## Reference map
 

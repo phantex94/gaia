@@ -4,7 +4,7 @@ Design for the reported workspace topology; requires real repository and host ve
 
 ## Durable identity
 
-1. Mac registers immutable intent and commits dispatch authorization. Stable key = campaign + contract + experiment ID; prepared refs include code/spec/data/evaluator/preflight. No expensive native operation while holding ARP SQLite write lock.
+1. Mac registers immutable intent and commits dispatch authorization. Core persists the canonical JSON tuple `[campaign_id, contract_id, experiment_id]` as `stable_key` and transmits it unchanged; prepared refs include code/spec/data/evaluator/preflight. No expensive native operation while holding ARP SQLite write lock.
 2. Remote adapter atomically creates/looks up a manifest under the stable key, rejects conflicting spec. Manifest binds authorized native session/family, worktree/lock, intended partition and execution identity before launching. Native submit must atomically correlate E19 trial and E24 run identity with stable key (or support an equally reliable lookup). If current native APIs cannot do this, request a narrow domain capability; do not guess a run from timestamps, process names or logs.
 3. Remote execution uses approved native CLI/job launcher and domain budget checks. Manifest retains job/run/trial IDs, host/boot/process identity, artifacts and terminal status. A crash between run creation and manifest update is resolved via native correlation. A prelaunch manifest alone cannot prove that no run started.
 4. Mac reconciles by key and commits native facts. Lost SSH response is UNKNOWN; lookup read-only. Native RUNNING can outlive Agent lease. Only authoritative absence and current ARP authorization allow an idempotent re-dispatch; identity disappearance after binding stays UNKNOWN.
