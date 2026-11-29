@@ -1,0 +1,9 @@
+# Minimum research workflow
+
+INIT -> explicit HUMAN MOCK APPROVAL -> RESEARCH (submit, reconcile, analyze, decide) -> independent REVIEW -> bounded replication or CONSOLIDATE -> HUMAN CLOSE. Each action operates through researchctl; default is dry-run. No perpetual scheduler. Human approval commands must only be invoked by the human in the pilot; the program cannot authenticate human identity. Never execute a real campaign with the Mock tool.
+
+Two YAML files: `contracts/research.yaml` (global) and `contracts/domain.research.yaml` (mock domain). `init` previews the exact template, `init --execute` creates it; user edits draft and runs `validate`. Approve pins both semantic values and protocol revision. Domain budget is intersected with global budget. No default fill-in for missing fields.
+
+A successful submit reserves an experiment and records intent; reconcile materializes deterministic fixture evidence once. In real adapters this separation must use authoritative native run identity; unknown submissions require query/reconciliation, not blind retry. One active experiment; no cross-machine coordination. Fenced session leases and immutable JSON records are coordinated via SQLite. `trace.jsonl`, `records/*.json`, `state.json`, approval and effective-contract exports can be rebuilt; never edit exports as state.
+
+Actions: claim, hypothesis (one evidence-linked child), submit, reconcile, decision, request-review, review, pause/resume, close, export. Pending work can survive session loss; `status` reads authoritative state. No candidate with a failing replication gate. Fixture delta and thresholds are illustrative, not a valid statistical test. Use final review of current evidence snapshot before close. A challenge is not permission to spend more than budget. If a task cannot proceed, surface the reason and stop or await human.

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "protocol": {
+      "const": "mock/endless-aal/v1"
+    },
+    "campaign_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$"
+    },
+    "global_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "root": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$"
+        },
+        "claim": {
+          "type": "string",
+          "minLength": 1
+        },
+        "falsification": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "claim",
+        "falsification"
+      ],
+      "additionalProperties": false
+    },
+    "fixture": {
+      "const": "paired-ic-v1"
+    },
+    "partition": {
+      "const": "dev"
+    },
+    "max_experiments": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "max_reviews": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "min_mean_delta": {
+      "type": "number",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "protocol",
+    "campaign_id",
+    "global_revision",
+    "root",
+    "fixture",
+    "partition",
+    "max_experiments",
+    "max_reviews",
+    "min_mean_delta"
+  ],
+  "additionalProperties": false
+}
