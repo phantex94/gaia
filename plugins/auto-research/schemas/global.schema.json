@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "protocol": {
+      "const": "arp/v0.1-mvp"
+    },
+    "campaign_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "environment": {
+      "const": "mock"
+    },
+    "mode": {
+      "const": "mock"
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "allow_child": {
+          "type": "boolean"
+        },
+        "core_write": {
+          "const": false
+        },
+        "evaluation_write": {
+          "const": false
+        },
+        "allowed_partitions": {
+          "const": [
+            "dev"
+          ]
+        }
+      },
+      "required": [
+        "allow_child",
+        "core_write",
+        "evaluation_write",
+        "allowed_partitions"
+      ],
+      "additionalProperties": false
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "experiments": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "reviews": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "elapsed_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "active_experiments": {
+          "const": 1
+        },
+        "val_trials": {
+          "const": 0
+        },
+        "sealed_reads": {
+          "const": 0
+        },
+        "gpu_hours": {
+          "const": 0
+        }
+      },
+      "required": [
+        "experiments",
+        "reviews",
+        "elapsed_seconds",
+        "active_experiments",
+        "val_trials",
+        "sealed_reads",
+        "gpu_hours"
+      ],
+      "additionalProperties": false
+    },
+    "execution": {
+      "type": "object",
+      "properties": {
+        "primary": {
+          "enum": [
+            "claude_code",
+            "codex"
+          ]
+        },
+        "critic": {
+          "enum": [
+            "claude_code",
+            "codex"
+          ]
+        }
+      },
+      "required": [
+        "primary",
+        "critic"
+      ],
+      "additionalProperties": false
+    },
+    "accept_negative_result": {
+      "const": true
+    }
+  },
+  "required": [
+    "protocol",
+    "campaign_id",
+    "revision",
+    "environment",
+    "mode",
+    "objective",
+    "scope",
+    "budget",
+    "execution",
+    "accept_negative_result"
+  ],
+  "additionalProperties": false
+}

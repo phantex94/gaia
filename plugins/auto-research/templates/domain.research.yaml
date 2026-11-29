@@ -1,0 +1,12 @@
+protocol: mock/endless-aal/v1
+campaign_id: aal-mock
+global_revision: 1
+root:
+  id: H-001
+  claim: Carving B3 improves paired IC
+  falsification: Gain does not replicate
+fixture: paired-ic-v1
+partition: dev
+max_experiments: 4
+max_reviews: 2
+min_mean_delta: 0.0006
