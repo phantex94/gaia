@@ -1,10 +1,18 @@
 ---
 name: run
-description: Advance one bounded Auto Research step using the approved contract and environment evidence.
+description: Advance one bounded research action using authorized domain feedback.
 ---
 
-# Auto Research
+Read `references/INDEX.md` and workflow. Let `P` be trusted Python, `C` the plugin's `scripts/researchctl.py`, `W` the approved absolute workspace. Mock only; use actual session and model declaration, generation returned by claim; examples below are placeholders.
 
-Resolve the installed plugin root from this skill file (two parent directories). Read references/INDEX.md and relevant local references. Use a trusted Python executable and scripts/researchctl.py; inspect --help and schemas. Do not use QStack or read live Notion to change the pinned contract. Mock only; refuse real/Val/Sealed. Never call approve, pause, resume or close for the human.
+```sh
+$P $C status --workspace "$W"
+$P $C reconcile --workspace "$W" --execute
+$P $C claim --workspace "$W" --params '{"role":"researcher","session":"r1","harness":"claude_code","model":"claude-mock","ttl":300}' --execute
+$P $C renew --workspace "$W" --params '{"role":"researcher","session":"r1","harness":"claude_code","model":"claude-mock","ttl":300,"generation":1}' --execute
+$P $C submit --workspace "$W" --params '{"id":"EXP-1","hypothesis_id":"H-001","proposal":{"architecture":"full","seed":42},"session":"r1","generation":1}' --execute
+$P $C dispatch --workspace "$W" --params '{"id":"EXP-1","session":"r1","generation":1}' --execute
+$P $C decision --workspace "$W" --params '{"id":"DEC-1","rationale":"Need replication","next_action":"replicate","session":"r1","generation":1}' --execute
+```
 
-Read status and effective approved contract; reconcile already submitted work before choosing a new action. Acquire researcher lease with explicit session ID. Choose one bounded authorized action: evidence-linked hypothesis, experiment proposal, interpretation, review request, consolidation, or wait. Use explicit --execute only for approved non-human actions. Record reasons and evidence references. On budget/deadline/pause, do not submit new experiments; summarize and seek final independent review. Do not force positive findings. Return pending IDs and stop or wait; native host supplies the next wakeup. Do not start automatic cron or loop without checking host capability and authorization.
+Choose one action, not the whole block blindly. Derived hypothesis command `hypothesis` requires `id,parent_id,claim,falsification,evidence_id,session,generation`. Persist review request before notifying Critic; see review skill. Read fresh state/native budget, reconcile prior dispatch, refuse unknown native status or exhausted authority. Pending work → WAIT; do not poll LLM unnecessarily. Negative outcomes are legitimate. Human alone approves, pauses, resumes, blocks, aborts or closes.

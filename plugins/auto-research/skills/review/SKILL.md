@@ -1,10 +1,19 @@
 ---
 name: review
-description: Independently review a persisted Auto Research evidence package from another model session.
+description: Independently review a persisted evidence snapshot across model sessions.
 ---
 
-# Auto Research
+Read `references/collaboration.md`. Use trusted Python `P`, script `C`, workspace `W`. Researcher persists a request and sends REQ ID via verified Herdr. Example:
 
-Resolve the installed plugin root from this skill file (two parent directories). Read references/INDEX.md and relevant local references. Use a trusted Python executable and scripts/researchctl.py; inspect --help and schemas. Do not use QStack or read live Notion to change the pinned contract. Mock only; refuse real/Val/Sealed. Never call approve, pause, resume or close for the human.
+```sh
+$P $C request-review --workspace "$W" --params '{"id":"REQ-1","purpose":"interim","question":"Check selection bias","session":"r1","generation":1}' --execute
+```
 
-Read the persisted review request and its evidence snapshot. Claim critic lease from a distinct session. Challenge identification, sample/label alignment, selection bias and missing controls; do not modify raw evidence, budgets, or evaluation. Submit a bounded structured verdict with specific finding and original REQ ID. Send only the result ID via verified Herdr communication when available. Critic acceptance does not establish statistical validity or production readiness.
+Critic reads contract, request, evidence, code/spec refs; independently challenge identification, alignment, selection and missing controls. Claim a separate session; use actual returned generation and original request ID:
+
+```sh
+$P $C claim --workspace "$W" --params '{"role":"critic","session":"c1","harness":"codex","model":"codex-mock","ttl":300}' --execute
+$P $C review --workspace "$W" --params '{"id":"REV-1","request_id":"REQ-1","verdict":"challenge","finding":"Replicate on another seed","session":"c1","generation":1}' --execute
+```
+
+Verdicts: challenge/accept/blocked. Final review uses `purpose: final` and current snapshot. Mock identity is self-declared. Never alter evidence, evaluation or budget. Notify by result ID; exhausted unresolved final review requires human disposition, never fabricate acceptance.

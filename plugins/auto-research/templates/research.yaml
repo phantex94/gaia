@@ -1,9 +1,9 @@
-protocol: arp/v0.1-mvp
+protocol: arp/v0.2-mvp
 campaign_id: aal-mock
 revision: 1
 environment: mock
 mode: mock
-objective: Test the research workflow, not market alpha
+objective: Test research protocol using synthetic feedback
 scope:
   allow_child: true
   core_write: false
@@ -11,12 +11,13 @@ scope:
   allowed_partitions:
   - dev
 budget:
-  experiments: 6
+  research_requests: 6
   reviews: 2
   elapsed_seconds: 3600
   active_experiments: 1
+domain_limits:
+  experiments: 4
   val_trials: 0
-  sealed_reads: 0
   gpu_hours: 0
 execution:
   primary: claude_code

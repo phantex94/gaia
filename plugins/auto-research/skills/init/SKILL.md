@@ -1,10 +1,14 @@
 ---
 name: init
-description: Initialize and validate two explicit YAML contracts for a new Auto Research Mock campaign.
+description: Initialize and validate two explicit YAML contracts for an Auto Research Mock campaign.
 ---
 
-# Auto Research
+Resolve the plugin root and read `references/INDEX.md`. Use trusted Python and `scripts/researchctl.py`; commands below use `P` for Python, `C` for script, `W` for new absolute workspace. Real execution is disabled.
 
-Resolve the installed plugin root from this skill file (two parent directories). Read references/INDEX.md and relevant local references. Use a trusted Python executable and scripts/researchctl.py; inspect --help and schemas. Do not use QStack or read live Notion to change the pinned contract. Mock only; refuse real/Val/Sealed. Never call approve, pause, resume or close for the human.
+```sh
+$P $C init --workspace "$W"
+$P $C init --workspace "$W" --execute
+$P $C validate --workspace "$W"
+```
 
-Preview init, show both draft YAMLs and the research objective. Only create them on explicit request (`init --execute`); never overwrite existing files. Validate exact fields and binding. Tell the human how to approve the Mock contract themselves. Missing fields or conflicts block startup. Do not infer real-data authorization from a passed validation.
+Show both YAML drafts, resolve missing intent and constraints, preserve existing files. Human reviews and invokes `$P $C approve --workspace "$W" --execute`. Do not approve for the human. Pin approved contract and local release; use a new workspace for v0.2. No live Notion runtime dependency.

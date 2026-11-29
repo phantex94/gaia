@@ -1,12 +1,12 @@
-# ARP v0.1-mvp: local reference, not live authorization
+# ARP v0.2-mvp — fixed local reference
 
-Notion design index: https://app.notion.com/p/427d5db57dae817babbfe4008d222e34
-Decision log (AR00): https://app.notion.com/p/427d5db57dae811295f1e66c1019b53d
+[Notion design index](https://app.notion.com/p/427d5db57dae817babbfe4008d222e34) · [Architecture review](https://app.notion.com/p/427d5db57dae81a9bd25dc7572ea22d6)
 
-D01-D08=B and Plan B were approved 2026-11-29. This is a versioned, distilled local implementation reference, not a verbatim Notion export. It does not authorize a real campaign. The currently implemented executable schema is in scripts/researchctl.py (inspect with `schemas`). Read the pinned local files, not the mutable Notion pages, during research. This package is independent of QStack, including installation, skills and runtime. Real domain extensions live in their own repositories.
+Plan B and D01–D08 govern the independent plugin. Fixed invariants plus two approved YAMLs define autonomy; ARP owns cognition and collaboration; native projects own trial/run/data facts. Pin local release and contract identity per campaign.
 
-- `invariants.md`: mandatory boundaries (AR02/08).
-- `workflow.md`: contract, state, records and research steps (AR03-05/09).
-- `collaboration.md`: Herdr and native runtime integration (AR06-07).
-- `domain-contract.md`: future project-owned environment protocol (AR10-12).
-- `../README.md`: executable Mock demo and limitations.
+- `invariants.md`: authority, privacy, stop rules (AR02/08).
+- `workflow.md`: config, action, state and JSON exports (AR03–05/09).
+- `collaboration.md`: Herdr, leases and native driver (AR06/07).
+- `domain-contract.md`: project adapter and code provenance (AR10–12).
+- `remote-execution.md`: Mac/rdev/ubuntu-ws design and acceptance gates.
+- `../README.md`: runnable offline Mock commands and capability boundary.

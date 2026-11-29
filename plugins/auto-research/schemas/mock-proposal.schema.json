@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "architecture": {
+      "enum": [
+        "full",
+        "carve_b3"
+      ]
+    },
+    "seed": {
+      "enum": [
+        42,
+        17
+      ]
+    }
+  },
+  "required": [
+    "architecture",
+    "seed"
+  ],
+  "additionalProperties": false
+}
