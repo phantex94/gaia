@@ -52,9 +52,32 @@ claude plugin marketplace add phantex94/gaia
 claude plugin install qstack@qstack
 claude plugin install compute-graph@qstack   # optional: the compute-graph pane and page
 
-# Helper script (also supports .agents/skills/)
-bash scripts/install-qstack.sh [claude|agents]
+# Helper script (also supports .agents/skills/ and agy)
+bash scripts/install-qstack.sh [claude|agents|agy]
 ```
+
+## Install in Antigravity (agy)
+
+agy loads native plugins from `~/.gemini/config/plugins/<name>/`; qstack carries
+an agy manifest (`plugins/qstack/.antigravity-plugin/plugin.json`) next to the
+Claude one, so a symlink is enough and edits in this checkout flow through.
+
+```bash
+bash scripts/install-qstack.sh agy          # ~/.gemini/config/plugins/qstack -> plugins/qstack
+# pstack: link the Codex vendor copy through ~/.agents/skills/pstack, so pstack updates follow
+ln -sfn "$HOME/.agents/skills/pstack/.." ~/.gemini/config/plugins/pstack
+agy plugin list                             # qstack (10 skills) and pstack (58 skills)
+```
+
+Type skills with their plugin prefix: `/qstack:why`, `/qstack:mode`, `/pstack:why`
+(a bare `/why` expands nothing). Most pstack skills set `disable-model-invocation`,
+so agy runs them only when typed. Start a new agy session to pick the plugins up.
+Under agy, `plugins/qstack/rules/AGENTS.md` maps the Claude-only parts:
+`AskUserQuestion` becomes numbered choices, `dynamic workflow` runs Direct,
+`subagent`/`swarm`/`goal` map to agy's own; it also maps pstack's Cursor names
+(`Task`, `AskQuestion`, model slugs), since pstack ships only a Claude Code adapter.
+agy loads this rule in every session while the plugin is enabled; Claude Code
+ignores that folder.
 
 ## Human attention scheduling
 
