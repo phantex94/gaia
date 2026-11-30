@@ -1,5 +1,5 @@
 task: GAIA-8-hook-intent-folder
-status: building
+status: delivered
 confirmed: {by: human, on: 2026-11-30, via: coordinator}
 sources:
   - plugins/qstack/templates/project-policy-hook.md
@@ -50,6 +50,6 @@ ambiguity:
 roadmap:
   task_shape: single-node task (docs)
   phases:
-    - {id: P1, outcome: "intent file committed unchanged with status: building", status: todo}
-    - {id: P2, outcome: "AGENTS.md Hook (7 sections) and CLAUDE.md written", status: todo}
-    - {id: P3, outcome: "check command green: 33 auto-research + 8 compute-graph + qstack attention node tests, deliverables present", status: todo}
+    - {id: P1, outcome: "intent file committed unchanged with status: building", status: done, evidence: "commit 56c3220; only status and the two text fixes in the approved plan differ from the stored intent"}
+    - {id: P2, outcome: "AGENTS.md Hook (7 sections) and CLAUDE.md written", status: done, evidence: "commit d996b6b; AGENTS.md matches the approved draft (7 sections, 10 ops keys); CLAUDE.md is one line"}
+    - {id: P3, outcome: "check command green: 33 auto-research + 8 compute-graph + qstack attention node tests, deliverables present", status: done, evidence: "board check.command exited 0 at d996b6b: 33 auto-research, 8 compute-graph and 37 attention tests passed; deliverables present"}
