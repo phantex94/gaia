@@ -2,6 +2,12 @@
 
 Independent Gaia plugin. Research cognition and collaboration live in ARP; project-owned adapters own execution, permissions, trial history and evaluation. The shipped adapter is synthetic. Real execution requires authenticated host identity, OS isolation and a validated native adapter.
 
+## End-to-end architecture
+
+![Auto Research: human intent, dual contracts, cognition, domain execution and evidence feedback](assets/architecture.png)
+
+The same adapter contract supports **factor and feature research**, **model and architecture research**, and **position and allocation research**. Each task environment owns its native execution, trial history, budgets and evaluation. ARP owns the research intent, coordination, review and decision trail. The diagram depicts the intended integration boundary; only the synthetic adapter is shipped in this MVP.
+
 ## Install and test
 
 ```sh
@@ -45,4 +51,4 @@ The `tests/test_mvp.py::MVP.test_complete_negative` test runs all four synthetic
 - Four skills: init, run, review, status, including exact CLI parameters.
 - [Notion Index](https://app.notion.com/p/427d5db57dae817babbfe4008d222e34)
 
-Real Endless/rdev, Herdr live dispatch/recovery, Claude/Codex installation, OS permissions and authenticated identities require target-host acceptance. Antigravity packaging is deferred. Offline tests do not certify those capabilities.
+Real domain adapters and remote execution, Herdr live dispatch/recovery, Claude/Codex installation, OS permissions and authenticated identities require target-host acceptance. Antigravity packaging is deferred. Offline tests do not certify those capabilities.
