@@ -7,8 +7,8 @@ One format for commits, PR titles and PR messages. A repo points to this file fr
 `type(scope): short description`
 
 - **type**: `feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `chore`, `exp` (experiment or research run), `ops` (host or production change).
-- **scope**: optional; the module or area. A repo may list its own.
-- **description**: imperative ("add", not "added"), no full stop. The whole title is at most 60 characters. No task id in it.
+- **scope**: optional; the module or area. A repo may list its own, including task ids.
+- **description**: imperative ("add", not "added"), no full stop. The whole title is at most 60 characters.
 
 A squash merge makes the PR title the commit subject on the main branch. **With only one commit in the PR, hosts may use that commit's subject instead** (GitHub's "commit or PR title" setting does). Make the two the same.
 
