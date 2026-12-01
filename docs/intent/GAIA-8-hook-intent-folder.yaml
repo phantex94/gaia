@@ -1,0 +1,56 @@
+task: GAIA-8-hook-intent-folder
+status: delivered
+confirmed: {by: human, on: 2026-11-30, via: coordinator}
+sources:
+  - plugins/qstack/templates/project-policy-hook.md
+  - plugins/qstack/references/06-collaboration-and-hook.md
+  - plugins/auto-research/ (README, references, scripts, tests; qstack:how walkthrough at 624d4fa)
+  - /Users/frank/.herdr-projects/data/tasks/gaia/7/closing-note.md
+  - /Users/frank/.herdr-projects/reports/gaia/7/report.md
+business_type: repo onboarding (process/policy)
+engineering_type: brownfield-add (docs only)
+core_mission: gaia gets a qstack Project Policy Hook and an intent folder, so later Auto Research slices have written rules to plan and review against.
+deliverables:
+  - root AGENTS.md containing "## Project Policy Hook" with the template's 7 sections, filled from observed facts
+  - root CLAUDE.md whose only line is @AGENTS.md
+  - docs/intent/ folder (tracked), first file is this task's intent
+decisions:
+  hook_location: 'root AGENTS.md (covers every plugin in gaia: qstack, compute-graph, auto-research); qstack itself stays repo-agnostic'
+  intent_folder: root docs/intent/, file name GAIA-<n>-<slug>.yaml
+  design_source_order: gaia/7 closing-note follow-ups > gaia/7 report > repo references > Notion (background only); the plugin's current README/references describe the current state, not the target design
+  core_invariants: the Auto Research Core uses equivalent checks - PIT becomes "only data inside the authorized window is visible; sealed data cannot be read"; Batch==Step becomes "replaying the same record log rebuilds the same state". Domain packs that compute on data keep PIT and Batch==Step unchanged. State this explicitly; never silently skip either check.
+  round3_expression: for the Core, Round 3 shows the data model, state machine and permissions, not a trading graph.yaml
+  identity: no hashes in any form (no content hashes or hash checks, no hash-like ids); readable sequence ids
+  ops: none for gaia (no production); real execution hosts belong to each project's territory (for example AMC's ubuntu-ws), not to gaia's Hook
+  docs_language: English for intent values (keys English)
+  check_command: the board check.command set on this task (three existing suites plus deliverable presence)
+  remote_design_2026_12_01: 'after review finding F1, the human said the remote design must be added. This task only corrects Hook section 6 and records the need; a later slice designs it with its own confirmed intent. This edit comes after the approved draft named in the P2 evidence'
+objections:
+  - {id: O1, issue: "auto-research scripts/researchctl.py uses SHA-256 fragments in ids, against the no-hash rule", resolution: non_goal, text: "record it in the Hook as a known deviation; fix in a later slice"}
+  - {id: O2, issue: "gaia has no production; Hook ops section", resolution: answer, text: "ops: none; host execution belongs to project territory"}
+  - {id: O3, issue: "docs language", resolution: answer, text: "English, matching existing gaia docs"}
+non_goals:
+  - changing Auto Research code, schemas, skills or references
+  - changing the qstack or compute-graph plugins
+  - designing later slices (domain packs, territory profile, core records)
+  - board-wide settings
+  - a graph.yaml for gaia
+ambiguity:
+  estimator: heuristic_v1
+  calibrated: false
+  score: 10
+  hard_open: {red: 0, yellow: 0, authority: 0}
+  required_sources_ok: true
+  human_cost: {batches: 1, questions: 4, confirmations: 1}
+  history:
+    - {stage: initial, score_range: [30, 60]}
+    - {stage: read_before_asking, score: 35}
+    - {stage: batch_1_after, score: 10}
+    - {stage: post_gate_1, score: 10}
+  outcome: GO
+roadmap:
+  task_shape: single-node task (docs)
+  phases:
+    - {id: P1, outcome: "intent file committed unchanged with status: building", status: done, evidence: "commit 56c3220; only status and the two text fixes in the approved plan differ from the stored intent"}
+    - {id: P2, outcome: "AGENTS.md Hook (7 sections) and CLAUDE.md written", status: done, evidence: "commit d996b6b; AGENTS.md matches the approved draft (7 sections, 10 ops keys); CLAUDE.md is one line"}
+    - {id: P3, outcome: "check command green: 33 auto-research + 8 compute-graph + qstack attention node tests, deliverables present", status: done, evidence: "board check.command exited 0 at d996b6b: 33 auto-research, 8 compute-graph and 37 attention tests passed; deliverables present"}
