@@ -62,7 +62,8 @@ Facts observed at commit `624d4fa`, plus the human's decisions in `docs/intent/G
    - `ops.scan_budget`: none
 
 6. **External Channels & Compute Guardrails**
-   - The three check suites use synthetic data and run locally. gaia defines no remote compute.
+   - The three check suites use synthetic data and run locally. gaia's code implements no remote execution.
+   - `plugins/auto-research/references/remote-execution.md` describes a remote design. It is a current reference, not the target (section 3). The target remote design is required but not written yet; a later slice defines it with its own confirmed intent. Real hosts stay in each project's territory (section 5).
    - Auto Research ships only the mock adapter; `researchctl.py` refuses any mode except `mock`.
    - Broker or sink connections: none in the repo, so there are no reconciliation limits and no live-write path.
 

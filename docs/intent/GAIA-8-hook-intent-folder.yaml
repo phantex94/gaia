@@ -24,6 +24,7 @@ decisions:
   ops: none for gaia (no production); real execution hosts belong to each project's territory (for example AMC's ubuntu-ws), not to gaia's Hook
   docs_language: English for intent values (keys English)
   check_command: the board check.command set on this task (three existing suites plus deliverable presence)
+  remote_design_2026_12_01: 'after review finding F1, the human said the remote design must be added. This task only corrects Hook section 6 and records the need; a later slice designs it with its own confirmed intent. This edit comes after the approved draft named in the P2 evidence'
 objections:
   - {id: O1, issue: "auto-research scripts/researchctl.py uses SHA-256 fragments in ids, against the no-hash rule", resolution: non_goal, text: "record it in the Hook as a known deviation; fix in a later slice"}
   - {id: O2, issue: "gaia has no production; Hook ops section", resolution: answer, text: "ops: none; host execution belongs to project territory"}
