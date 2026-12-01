@@ -18,7 +18,7 @@ Then `/reload-plugins` (or a new session). Needs `uv` on the PATH (it fetches Py
 
 | Target | Reads |
 | :--- | :--- |
-| `AMC-56`, `amc/56`, `alpha_mining_cta/56` | the herdr board's task: its worktree, else its branch, else the repo checkout |
+| `AMC-56`, `amc/56`, `<repo>/56` | the herdr board's task: its worktree, else its branch, else the repo checkout |
 | `/path/to/repo --task endless-12` | a repo folder (any repo, on the board or not) and one task name |
 | `sample` | this plugin's sample (`sample/`, task `smp-1`) |
 | nothing | the current folder; a board worktree's top folder picks its own task |
