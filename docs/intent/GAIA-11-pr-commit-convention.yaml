@@ -1,5 +1,5 @@
 id: GAIA-pr-commit-convention
-status: building
+status: delivered
 type: brownfield-add
 mission: One shared, repo-agnostic convention for commit messages, PR titles and structured PR messages, checked by the board reviewer.
 decisions:
