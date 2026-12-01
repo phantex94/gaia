@@ -70,6 +70,7 @@ Facts observed at commit `624d4fa`, plus the human's decisions in `docs/intent/G
 7. **Harness & Workflow Bindings**
    - Host: the herdr-projects board; role and gate map in `docs/herdr-projects/qstack-coordinator.md`. Gate 1B is plan approval.
    - Observed on GAIA-8: branch `work/<n>-<slug>` from `main`, squash-merged PR, human merge approval (`merge.by you`).
+   - PR and commit convention: `plugins/qstack/references/pr-convention.md`; no local scopes or extra sections.
    - Gate 2: the task's board `check.command`. GAIA-8's runs these three suites from the repo root, then checks its deliverables:
      ```bash
      (cd plugins/auto-research && uv run -q --no-project --with 'PyYAML>=6,<7' --with 'jsonschema>=4.20,<5' python -m unittest discover -s tests)

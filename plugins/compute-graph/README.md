@@ -18,7 +18,7 @@ Then `/reload-plugins` (or a new session). Needs `uv` on the PATH (it fetches Py
 
 | Target | Reads |
 | :--- | :--- |
-| `AMC-56`, `amc/56`, `alpha_mining_cta/56` | the herdr board's task: its worktree, else its branch, else the repo checkout |
+| `SMP-1`, `smp/1`, `<repo>/1` | the herdr board's task: its worktree, else its branch, else the repo checkout |
 | `/path/to/repo --task endless-12` | a repo folder (any repo, on the board or not) and one task name |
 | `sample` | this plugin's sample (`sample/`, task `smp-1`) |
 | nothing | the current folder; a board worktree's top folder picks its own task |
@@ -35,7 +35,7 @@ No intent file, no `graph_slice`, or two intent files for one task: the view sho
 ## Check a graph by hand
 
 ```bash
-uv run -q --script plugins/compute-graph/scripts/compute_graph.py check AMC-56     # exit 1 on errors
+uv run -q --script plugins/compute-graph/scripts/compute_graph.py check SMP-1      # exit 1 on errors
 uv run -q --script plugins/compute-graph/scripts/compute_graph.py json /path/to/repo --task smp-1
 ```
 

@@ -1,0 +1,28 @@
+id: GAIA-pr-commit-convention
+status: delivered
+type: brownfield-add
+mission: One shared, repo-agnostic convention for commit messages, PR titles and structured PR messages, checked by the board reviewer.
+decisions:
+  location: a shared reference in plugins/qstack (for example references/pr-convention.md plus a PR template example); repos name it from their AGENTS.md Policy Hook and may add local scopes or sections
+  commit_and_pr_title: '"type(scope): short description", types feat, fix, refactor, perf, test, docs, chore, exp (experiment or research run), ops (host or production change); scope optional; imperative, short; PR title uses the same format because squash merges make it the commit'
+  pr_message_sections: [Summary (one sentence), Why (task id and intent), Changes, Verification (commands and results), Risk & rollback, Simplify receipt, Not done & OPEN]
+  small_prs: a section may say "N/A" with a reason
+  enforcement: the board reviewer checks title, commits and PR structure; failures go back to the agent through the normal review path; no new gate, no lint
+deliverables:
+  - the convention document and one filled-in PR message example
+  - templates/project-policy-hook.md gains a line that names the convention
+  - gaia's own AGENTS.md Hook names it
+  - drafted one- or two-line additions for two private target repos' AGENTS.md (text in the closing note, not applied)
+  - drafted text for the board's worker.instructions and reviewer instructions (text in the closing note, not applied; the human applies it)
+objections:
+  O1: the board builds the PR title from the task title and the PR body mostly from the agent's closing note. Find out from the board's own documentation and recent PRs (gaia, two private target repos) how title, body and squash commit are produced and what an agent can control. Anything the convention cannot reach becomes OPEN with the reason; do not modify the board.
+non_goals:
+  - changing board settings or the board program
+  - a commit-msg hook or CI lint
+  - rewriting historical commits or PRs
+  - 'the content of the simplify receipt (gaia PR #12 / GAIA-10 owns it; only reserve the section and link to it)'
+  - project-specific rules in gaia
+acceptance:
+  - the convention fits on about one page, with examples of good and bad titles taken from real recent PRs
+  - the PR example passes its own checklist
+  - every claim about how the board builds PRs cites where it was observed
