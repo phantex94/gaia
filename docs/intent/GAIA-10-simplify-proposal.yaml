@@ -1,0 +1,19 @@
+id: GAIA-simplify-proposal
+status: building
+type: brownfield-improve
+mission: Ground the PR #12 simplification proposal in evidence from private board reports and gaia so it is ready for implementation approval.
+decisions:
+  scope_this_round: PR stage only; design-stage and explicit entry points remain later slices in the document
+  enforcement: simplify receipt in the PR description, checked by the board reviewer for presence, freshness and protected items; failures go back through the normal review path; no new human gate, no hard-blocking check
+  engine: native /simplify first for Claude agents; portable checklist protocol for codex, agy and others
+  implementation: not in this task; a separate task after the human approves the revised proposal
+non_goals:
+  - any skill, template, plugin or board change (document only)
+  - changes to external/private target repositories
+  - project-specific rules inside gaia (they belong in each repo's Policy Hook; the document may cite them as examples)
+acceptance:
+  - every claim taken from the reviews cites the review and the file:line it rests on
+  - the PR-stage protocol, the receipt fields and the reviewer's check are concrete enough to implement, using only mechanisms the gaia review verified exist
+  - counterexamples from the reviews appear as explicit "preserve" rules
+  - open questions are listed as OPEN, not guessed
+  - a short minimal implementation plan for the next task (files to change, tests)
