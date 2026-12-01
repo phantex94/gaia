@@ -62,16 +62,6 @@ Proposed facts to bind (names illustrative, implementation to be reviewed):
 
 Policy hook may tighten scope or checks; it cannot waive QStack's core invariants. Project-specific knowledge stays in the target repo; Gaia holds only the general protocol.
 
-### Local project review hypotheses — not source findings
-
-The author of this proposal could inspect Gaia, but not the local Endless, Devin or Opt-in repositories. The following are candidates to confirm, correct or reject, not claims of existing redundancy or complete project specifications.
-
-| Project | Candidate opportunities | Candidate protected behavior |
-| --- | --- | --- |
-| Endless | Reused preprocessing, training stages, metric/loss logic, duplicate registry/config glue | PIT/no-lookahead, train/infer parity, AAL composability, shape/mask and checkpoint compatibility, reproducibility, independent reference |
-| Devin | Shared data alignment/feature/rolling paths, unnecessary IO/format conversion or intermediate materialization | Batch == Step, timestamp and missing/mask semantics, numeric parity, independent oracle, throughput and memory |
-| Opt-in | Reused risk/cost primitives, duplicated constraint construction and unnecessary solver wrappers | Feasible set, exposures/risk budget, objective/units, solver tolerances, discrete trade decisions, POV/short/cost constraints, independent validation and fail-closed handling |
-
 Do not merge two numerical paths just because they are algebraically equal: input masks, precision, summation order, clocks, cache lifetime, ownership, optimization objectives, resource limits and independent validation may differ. In particular, neither reference-vs-optimized nor model/solver-vs-independent-check equivalence is an argument to share the implementation that supplies ground truth.
 
 ## 5. Risk and acceptance
@@ -111,7 +101,7 @@ These are example fields, not a new required storage format. Keep fast-path rece
 
 ## 7. Review requests for local agents
 
-Each agent with local access to Endless, Devin or Opt-in should review this proposal **before implementation**, using its repository's actual source/design and current installed harness. Review is read-only unless separately assigned an authorized development task. Please attach findings to this Gaia PR with exact local code/design references (do not expose credentials, private data or code beyond authorized scope).
+Reviewers should validate this proposal **before implementation**, using the actual source/design and installed harness of a representative target repository. Review is read-only unless separately assigned an authorized development task. Please attach findings to this Gaia PR with exact local code/design references (do not expose credentials, private data or code beyond authorized scope).
 
 Return:
 - Confirm/correct the project description, canonical modules, important extension seams and protected independent paths.
